@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Price ticker launcher</title>
+</head>
+<body>
+<pre id="log"></pre>
+<script>
+// Price-ticker spike launcher (service window). Opens `count` price-ticker apps as tab groups of `groupSize`
+// (30 / 3 = 10 groups), tiled in a grid over the primary display's work area so every group is on screen.
+// Within a group the first tab stays selected; the rest are background tabs.
+//
+// Settings come from the start context (the bench harness passes them) and fall back to the defaults below.
+// It also connects to the price server as a "launcher" so the harness can send {cmd:"launch"} / {cmd:"stop"}.
+(async function () {
+    const DEFAULTS = { count: 60, groupSize: 3, titleIntervalMs: 30, wsUrl: "ws://127.0.0.1:8787", echo: true, appName: "spike-price-ticker", autoLaunch: true };
+    const logEl = document.getElementById("log");
+    const log = (...a) => {
+        console.log("[launcher]", ...a);
+        logEl.textContent += a.join(" ") + "\n";
+    };
+
+    const factory = window.IODesktop || window.Glue;
+    const glue = await factory({ appManager: "full", windows: true });
+    window.glue = glue;
+    const settings = { ...DEFAULTS, ...((glue.appManager.myInstance && glue.appManager.myInstance.context) || {}) };
+    log("settings", JSON.stringify(settings));
+
+    let launched = [];
+    let busy = false;
+
+    async function launch(overrides = {}) {
+        if (busy) {
+            log("launch ignored: busy");
+            return;
+        }
+        busy = true;
+        try {
+            const s = { ...settings, ...overrides };
+            await stop();
+            const app = glue.appManager.application(s.appName);
+            if (!app) {
+                throw new Error(`app ${s.appName} not found`);
+            }
+            const groups = Math.ceil(s.count / s.groupSize);
+            const cols = Math.ceil(Math.sqrt(groups * 2)); // wider than tall: 10 groups -> 5 x 2
+            const rows = Math.ceil(groups / cols);
+            const area = await workArea();
+            const w = Math.floor(area.width / cols);
+            const h = Math.floor(area.height / rows);
+            const runTag = Date.now().toString(36);
+            const t0 = performance.now();
+            log(`launching ${s.count} apps in ${groups} groups of ${s.groupSize} (${cols}x${rows}, ${w}x${h})`);
+
+            // groups in parallel, tabs within a group in order (the first tab creates the container)
+            await Promise.all(Array.from({ length: groups }, async (_, g) => {
+                const tabGroupId = `pt-${runTag}-g${g}`;
+                const bounds = { left: area.left + (g % cols) * w, top: area.top + Math.floor(g / cols) * h, width: w, height: h };
+                for (let slot = 0; slot < s.groupSize; slot++) {
+                    const idx = g * s.groupSize + slot;
+                    if (idx >= s.count) {
+                        break;
+                    }
+                    const context = { symbol: `SYM${String(idx).padStart(2, "0")}`, group: g, slot, titleIntervalMs: s.titleIntervalMs, wsUrl: s.wsUrl, echo: s.echo };
+                    const instance = await app.start(context, { mode: "tab", tabGroupId, tabSelected: slot === 0, ...bounds });
+                    launched.push(instance);
+                }
+            }));
+            log(`launched ${launched.length} in ${Math.round(performance.now() - t0)}ms`);
+            await verifyGroups(s);
+        } catch (e) {
+            log("launch failed", e && e.message || e);
+        } finally {
+            busy = false;
+        }
+    }
+
+    // Report what the platform actually built so a silent fallback to single windows can't skew a run.
+    async function verifyGroups(s) {
+        const wins = launched.map((i) => i.window).filter(Boolean);
+        const byGroup = new Map();
+        for (const w of wins) {
+            const key = w.tabGroupId || `(none:${w.id})`;
+            byGroup.set(key, (byGroup.get(key) || 0) + 1);
+        }
+        const sizes = [...byGroup.values()];
+        log(`tab containers: ${byGroup.size}, sizes: ${sizes.join(",")}`);
+        if (byGroup.size !== Math.ceil(s.count / s.groupSize)) {
+            log("WARNING: tab grouping does not match the requested layout");
+        }
+    }
+
+    async function stop() {
+        const toStop = launched;
+        launched = [];
+        if (!toStop.length) {
+            // also catch instances from a previous launcher life
+            const app = glue.appManager.application(settings.appName);
+            if (app) {
+                toStop.push(...app.instances);
+            }
+        }
+        await Promise.allSettled(toStop.map((i) => i.stop()));
+        if (toStop.length) {
+            log(`stopped ${toStop.length}`);
+        }
+    }
+
+    async function workArea() {
+        try {
+            const d = glue.displays && (await glue.displays.getPrimary());
+            if (d && d.workArea) {
+                return d.workArea;
+            }
+        } catch { /* fall through */ }
+        return { left: screen.availLeft || 0, top: screen.availTop || 0, width: screen.availWidth, height: screen.availHeight };
+    }
+
+    function connect() {
+        const ws = new WebSocket(settings.wsUrl);
+        ws.onopen = () => ws.send(JSON.stringify({ type: "hello", role: "launcher" }));
+        ws.onclose = () => setTimeout(connect, 1000);
+        ws.onmessage = async (ev) => {
+            const m = JSON.parse(ev.data);
+            if (m.type !== "control") {
+                return;
+            }
+            log("control", ev.data);
+            if (m.cmd === "launch") {
+                await launch(m.settings || {});
+            } else if (m.cmd === "stop") {
+                await stop();
+            }
+        };
+    }
+    connect();
+
+    if (settings.autoLaunch) {
+        await launch();
+    }
+})();
+</script>
+</body>
+</html>

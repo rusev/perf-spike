@@ -1,0 +1,3807 @@
+{
+  "label": "diag-60",
+  "at": "2026-11-11T12:38:51.517Z",
+  "git": {
+    "head": "82578a22f5 spike(price-ticker): measure delivered work, CPU per event, noise and power state",
+    "appDirty": false
+  },
+  "machine": {
+    "cpus": 22,
+    "cpuModel": "Intel(R) Core(TM) Ultra 7 165H",
+    "totalMemGB": 31,
+    "power": {
+      "plan": "Balanced",
+      "mode": "Balanced",
+      "onAC": true
+    }
+  },
+  "options": {
+    "label": "diag-60",
+    "runs": 1,
+    "count": 60,
+    "group": 3,
+    "titleIntervalMs": 30,
+    "echo": true,
+    "warmup": 10,
+    "duration": 30,
+    "memAt": [
+      45,
+      90
+    ],
+    "profile": true,
+    "attach": false,
+    "inspectPort": 9339,
+    "port": 8787,
+    "keepOpen": true,
+    "devProfile": false,
+    "rdpPort": 9223
+  },
+  "median": {
+    "launchMs": 34948,
+    "appsReporting": 60,
+    "machineCpuPct": 80.5,
+    "cpu": {
+      "main": 59.4,
+      "total": 1240.9,
+      "priceApps": 739,
+      "webGroupFrames": 103.9,
+      "otherRenderers": 24.2,
+      "launcher": 12.4,
+      "gateway": 42.8,
+      "other:electron.exe": 0,
+      "utility": 98,
+      "gpu": 161.3
+    },
+    "mem": {},
+    "main": {
+      "cpuPct": 58.9,
+      "eldP50": 15.38,
+      "eldP95": 16.3,
+      "eldP99": 21.79,
+      "eldMax": 303.82,
+      "titleEventsPerSec": 707.88,
+      "jsBusyPct": 23.9
+    },
+    "selected": {
+      "priceMsgsPerAppSec": 9.25,
+      "priceLatP50": 6203,
+      "priceLatP95": 7469,
+      "priceLatP99": 7596,
+      "paintLatP50": 6230,
+      "paintLatP95": 7490,
+      "titleWritesPerAppSec": 33.33,
+      "titleIntervalP95": 31,
+      "titleEchoesPerAppSec": 3.59,
+      "titleEchoRatio": 0.11,
+      "titleEchoLatP50": 37351,
+      "titleEchoLatP95": 52054,
+      "titleEchoLatP99": 53455,
+      "longTaskMsPerAppSec": 0,
+      "appSeconds": 674
+    },
+    "background": {
+      "priceMsgsPerAppSec": 10.46,
+      "priceLatP50": 2144,
+      "priceLatP95": 2566,
+      "priceLatP99": 2736,
+      "titleWritesPerAppSec": 1.07,
+      "titleIntervalP95": 1171,
+      "titleEchoesPerAppSec": 0.36,
+      "titleEchoRatio": 0.33,
+      "titleEchoLatP50": 28275,
+      "titleEchoLatP95": 40942,
+      "titleEchoLatP99": 43099,
+      "longTaskMsPerAppSec": 0,
+      "appSeconds": 1306
+    },
+    "serverTickLateP99": 15,
+    "gateway": {
+      "samples": 8,
+      "privStartMB": 748,
+      "privEndMB": 1699,
+      "privPeakMB": 1699,
+      "privGrowthMBPerMin": 1652.6
+    },
+    "throughput": {
+      "titleWritesPerSec": 705.8,
+      "titleEventsDeliveredPerSec": 85.46,
+      "deliveredShare": 0.12,
+      "priceMsgsPerSec": 588.69
+    },
+    "efficiency": {
+      "cpuSecPer1kEvents": 145.2
+    },
+    "machineBusyBeforePct": 13.6
+  },
+  "spreadPct": {
+    "cpu": {},
+    "mem": {},
+    "main": {},
+    "selected": {},
+    "background": {},
+    "gateway": {},
+    "throughput": {},
+    "efficiency": {}
+  },
+  "runs": [
+    {
+      "run": 1,
+      "metrics": {
+        "launchMs": 34948,
+        "appsReporting": 60,
+        "machineCpuPct": 80.5,
+        "cpu": {
+          "main": 59.4,
+          "total": 1240.9,
+          "priceApps": 739,
+          "webGroupFrames": 103.9,
+          "otherRenderers": 24.2,
+          "launcher": 12.4,
+          "gateway": 42.8,
+          "other:electron.exe": 0,
+          "utility": 98,
+          "gpu": 161.3
+        },
+        "mem": {},
+        "main": {
+          "cpuPct": 58.9,
+          "eldP50": 15.38,
+          "eldP95": 16.3,
+          "eldP99": 21.79,
+          "eldMax": 303.82,
+          "titleEventsPerSec": 707.88,
+          "jsBusyPct": 23.9
+        },
+        "selected": {
+          "priceMsgsPerAppSec": 9.25,
+          "priceLatP50": 6203,
+          "priceLatP95": 7469,
+          "priceLatP99": 7596,
+          "paintLatP50": 6230,
+          "paintLatP95": 7490,
+          "titleWritesPerAppSec": 33.33,
+          "titleIntervalP95": 31,
+          "titleEchoesPerAppSec": 3.59,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatP50": 37351,
+          "titleEchoLatP95": 52054,
+          "titleEchoLatP99": 53455,
+          "longTaskMsPerAppSec": 0,
+          "appSeconds": 674
+        },
+        "background": {
+          "priceMsgsPerAppSec": 10.46,
+          "priceLatP50": 2144,
+          "priceLatP95": 2566,
+          "priceLatP99": 2736,
+          "titleWritesPerAppSec": 1.07,
+          "titleIntervalP95": 1171,
+          "titleEchoesPerAppSec": 0.36,
+          "titleEchoRatio": 0.33,
+          "titleEchoLatP50": 28275,
+          "titleEchoLatP95": 40942,
+          "titleEchoLatP99": 43099,
+          "longTaskMsPerAppSec": 0,
+          "appSeconds": 1306
+        },
+        "serverTickLateP99": 15,
+        "gateway": {
+          "alive": true,
+          "samples": 8,
+          "privStartMB": 748,
+          "privEndMB": 1699,
+          "privPeakMB": 1699,
+          "privGrowthMBPerMin": 1652.6,
+          "series": "0:748 5:908 10:941 15:1134 20:1283 25:1435 30:1564 35:1699"
+        },
+        "throughput": {
+          "titleWritesPerSec": 705.8,
+          "titleEventsDeliveredPerSec": 85.46,
+          "deliveredShare": 0.12,
+          "priceMsgsPerSec": 588.69
+        },
+        "efficiency": {
+          "cpuSecPer1kEvents": 145.2
+        },
+        "machineBusyBeforePct": 13.6
+      },
+      "perApp": [
+        {
+          "id": "53380_46",
+          "group": 3,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2305.39,
+            "p50": 2306,
+            "p95": 2695,
+            "p99": 2743,
+            "max": 2755
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.03,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 971.31,
+            "p50": 1000,
+            "p95": 1101,
+            "p99": 1128,
+            "max": 1128
+          },
+          "titleEchoesPerAppSec": 0.29,
+          "titleEchoRatio": 0.29,
+          "titleEchoLatMs": {
+            "n": 10,
+            "mean": 26202.7,
+            "p50": 27551,
+            "p95": 35645,
+            "p99": 35645,
+            "max": 35645
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_56",
+          "group": 13,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2367.85,
+            "p50": 2347,
+            "p95": 2744,
+            "p99": 2784,
+            "max": 2814
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1000.94,
+            "p50": 1000,
+            "p95": 1177,
+            "p99": 1183,
+            "max": 1183
+          },
+          "titleEchoesPerAppSec": 0.29,
+          "titleEchoRatio": 0.29,
+          "titleEchoLatMs": {
+            "n": 10,
+            "mean": 26150.1,
+            "p50": 27462,
+            "p95": 36369,
+            "p99": 36369,
+            "max": 36369
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_37",
+          "group": 14,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 30,
+          "priceMsgsPerAppSec": 11.43,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2152.01,
+            "p50": 2125,
+            "p95": 2552,
+            "p99": 2647,
+            "max": 2662
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.13,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1000.76,
+            "p50": 1000,
+            "p95": 1066,
+            "p99": 1202,
+            "max": 1202
+          },
+          "titleEchoesPerAppSec": 0.37,
+          "titleEchoRatio": 0.32,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 33817.64,
+            "p50": 33974,
+            "p95": 43812,
+            "p99": 43812,
+            "max": 43812
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_40",
+          "group": 17,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 26,
+          "priceMsgsPerAppSec": 13.23,
+          "priceLatMs": {
+            "n": 344,
+            "mean": 2072.94,
+            "p50": 2073,
+            "p95": 2535,
+            "p99": 2620,
+            "max": 2678
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.31,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1001.85,
+            "p50": 1001,
+            "p95": 1256,
+            "p99": 1320,
+            "max": 1320
+          },
+          "titleEchoesPerAppSec": 0.46,
+          "titleEchoRatio": 0.35,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 27688.08,
+            "p50": 29290,
+            "p95": 37658,
+            "p99": 37658,
+            "max": 37658
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_31",
+          "group": 8,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 26,
+          "priceMsgsPerAppSec": 13.15,
+          "priceLatMs": {
+            "n": 342,
+            "mean": 2205.93,
+            "p50": 2174,
+            "p95": 2707,
+            "p99": 2830,
+            "max": 2848
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.5,
+          "titleIntervalMs": {
+            "n": 39,
+            "mean": 871.85,
+            "p50": 997,
+            "p95": 1109,
+            "p99": 1175,
+            "max": 1175
+          },
+          "titleEchoesPerAppSec": 0.46,
+          "titleEchoRatio": 0.31,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 34635.75,
+            "p50": 36368,
+            "p95": 44148,
+            "p99": 44148,
+            "max": 44148
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_42",
+          "group": 19,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.06,
+          "priceLatMs": {
+            "n": 342,
+            "mean": 2121.48,
+            "p50": 2126,
+            "p95": 2573,
+            "p99": 2646,
+            "max": 2673
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.03,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 970.74,
+            "p50": 999,
+            "p95": 1204,
+            "p99": 1237,
+            "max": 1237
+          },
+          "titleEchoesPerAppSec": 0.32,
+          "titleEchoRatio": 0.31,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 26157.45,
+            "p50": 26734,
+            "p95": 35483,
+            "p99": 35483,
+            "max": 35483
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_26",
+          "group": 3,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2083.58,
+            "p50": 2096,
+            "p95": 2444,
+            "p99": 2517,
+            "max": 2574
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1000.12,
+            "p50": 1001,
+            "p95": 1160,
+            "p99": 1324,
+            "max": 1324
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.35,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 31920.08,
+            "p50": 33079,
+            "p95": 42200,
+            "p99": 42200,
+            "max": 42200
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_25",
+          "group": 2,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2203.07,
+            "p50": 2197,
+            "p95": 2623,
+            "p99": 2716,
+            "max": 2768
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 999.88,
+            "p50": 1000,
+            "p95": 1112,
+            "p99": 1122,
+            "max": 1122
+          },
+          "titleEchoesPerAppSec": 0.32,
+          "titleEchoRatio": 0.32,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 34378.36,
+            "p50": 34611,
+            "p95": 44529,
+            "p99": 44529,
+            "max": 44529
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_33",
+          "group": 10,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.06,
+          "priceLatMs": {
+            "n": 342,
+            "mean": 2075.7,
+            "p50": 2087,
+            "p95": 2597,
+            "p99": 2689,
+            "max": 2840
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 998.71,
+            "p50": 1002,
+            "p95": 1337,
+            "p99": 1394,
+            "max": 1394
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.35,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 32715.17,
+            "p50": 34219,
+            "p95": 42474,
+            "p99": 42474,
+            "max": 42474
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_39",
+          "group": 16,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2078.93,
+            "p50": 2083,
+            "p95": 2413,
+            "p99": 2468,
+            "max": 2530
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.03,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 973.06,
+            "p50": 1001,
+            "p95": 1181,
+            "p99": 1212,
+            "max": 1212
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.34,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 32483.33,
+            "p50": 33975,
+            "p95": 42622,
+            "p99": 42622,
+            "max": 42622
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_30",
+          "group": 7,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 20,
+          "priceMsgsPerAppSec": 17.55,
+          "priceLatMs": {
+            "n": 351,
+            "mean": 2103.97,
+            "p50": 2122,
+            "p95": 2481,
+            "p99": 2566,
+            "max": 2631
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.8,
+          "titleIntervalMs": {
+            "n": 36,
+            "mean": 971.97,
+            "p50": 998,
+            "p95": 1214,
+            "p99": 1311,
+            "max": 1311
+          },
+          "titleEchoesPerAppSec": 0.6,
+          "titleEchoRatio": 0.33,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 32232.33,
+            "p50": 32901,
+            "p95": 42425,
+            "p99": 42425,
+            "max": 42425
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_62",
+          "group": 19,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.03,
+          "priceLatMs": {
+            "n": 341,
+            "mean": 2095.97,
+            "p50": 2094,
+            "p95": 2478,
+            "p99": 2499,
+            "max": 2566
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.03,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 971.26,
+            "p50": 999,
+            "p95": 1183,
+            "p99": 1189,
+            "max": 1189
+          },
+          "titleEchoesPerAppSec": 0.38,
+          "titleEchoRatio": 0.37,
+          "titleEchoLatMs": {
+            "n": 13,
+            "mean": 15582.62,
+            "p50": 15242,
+            "p95": 26204,
+            "p99": 26204,
+            "max": 26204
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_49",
+          "group": 6,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.12,
+          "priceLatMs": {
+            "n": 344,
+            "mean": 2089.16,
+            "p50": 2094,
+            "p95": 2509,
+            "p99": 2608,
+            "max": 2660
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1000.03,
+            "p50": 1000,
+            "p95": 1149,
+            "p99": 1317,
+            "max": 1317
+          },
+          "titleEchoesPerAppSec": 0.38,
+          "titleEchoRatio": 0.38,
+          "titleEchoLatMs": {
+            "n": 13,
+            "mean": 23850.62,
+            "p50": 22999,
+            "p95": 34182,
+            "p99": 34182,
+            "max": 34182
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_38",
+          "group": 15,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.06,
+          "priceLatMs": {
+            "n": 342,
+            "mean": 2057.68,
+            "p50": 2049,
+            "p95": 2609,
+            "p99": 2654,
+            "max": 2710
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 999.88,
+            "p50": 1000,
+            "p95": 1198,
+            "p99": 1203,
+            "max": 1203
+          },
+          "titleEchoesPerAppSec": 0.38,
+          "titleEchoRatio": 0.38,
+          "titleEchoLatMs": {
+            "n": 13,
+            "mean": 31978.62,
+            "p50": 31611,
+            "p95": 42651,
+            "p99": 42651,
+            "max": 42651
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_47",
+          "group": 4,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2098.24,
+            "p50": 2095,
+            "p95": 2571,
+            "p99": 2630,
+            "max": 2663
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 999.94,
+            "p50": 1000,
+            "p95": 1162,
+            "p99": 1198,
+            "max": 1198
+          },
+          "titleEchoesPerAppSec": 0.32,
+          "titleEchoRatio": 0.32,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 25933.82,
+            "p50": 26249,
+            "p95": 35436,
+            "p99": 35436,
+            "max": 35436
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_29",
+          "group": 6,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2100.3,
+            "p50": 2100,
+            "p95": 2513,
+            "p99": 2538,
+            "max": 2563
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.03,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 971.51,
+            "p50": 1001,
+            "p95": 1198,
+            "p99": 1269,
+            "max": 1269
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.34,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 32568.75,
+            "p50": 34046,
+            "p95": 43099,
+            "p99": 43099,
+            "max": 43099
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_61",
+          "group": 18,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 32,
+          "priceMsgsPerAppSec": 10.72,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2090.67,
+            "p50": 2094,
+            "p95": 2584,
+            "p99": 2655,
+            "max": 2722
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.06,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 999.29,
+            "p50": 999,
+            "p95": 1308,
+            "p99": 1407,
+            "max": 1407
+          },
+          "titleEchoesPerAppSec": 0.38,
+          "titleEchoRatio": 0.35,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 18511.33,
+            "p50": 20012,
+            "p95": 28186,
+            "p99": 28186,
+            "max": 28186
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_51",
+          "group": 8,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.12,
+          "priceLatMs": {
+            "n": 344,
+            "mean": 2092.23,
+            "p50": 2071,
+            "p95": 2551,
+            "p99": 2609,
+            "max": 2667
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1000.06,
+            "p50": 1000,
+            "p95": 1306,
+            "p99": 1326,
+            "max": 1326
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.35,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 23637.67,
+            "p50": 24912,
+            "p95": 33923,
+            "p99": 33923,
+            "max": 33923
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_24",
+          "group": 1,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 32,
+          "priceMsgsPerAppSec": 10.72,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2097.66,
+            "p50": 2089,
+            "p95": 2616,
+            "p99": 2683,
+            "max": 2685
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.13,
+          "titleIntervalMs": {
+            "n": 36,
+            "mean": 944.47,
+            "p50": 997,
+            "p95": 1226,
+            "p99": 1271,
+            "max": 1271
+          },
+          "titleEchoesPerAppSec": 0.34,
+          "titleEchoRatio": 0.31,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 33050.45,
+            "p50": 33519,
+            "p95": 42565,
+            "p99": 42565,
+            "max": 42565
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_43",
+          "group": 0,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2072.4,
+            "p50": 2065,
+            "p95": 2471,
+            "p99": 2575,
+            "max": 2610
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.03,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 971.91,
+            "p50": 1000,
+            "p95": 1215,
+            "p99": 1263,
+            "max": 1263
+          },
+          "titleEchoesPerAppSec": 0.38,
+          "titleEchoRatio": 0.37,
+          "titleEchoLatMs": {
+            "n": 13,
+            "mean": 26815.15,
+            "p50": 27639,
+            "p95": 36764,
+            "p99": 36764,
+            "max": 36764
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_59",
+          "group": 16,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2080.43,
+            "p50": 2060,
+            "p95": 2522,
+            "p99": 2598,
+            "max": 2676
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 999.91,
+            "p50": 1000,
+            "p95": 1172,
+            "p99": 1311,
+            "max": 1311
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.35,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 25772.17,
+            "p50": 26746,
+            "p95": 35854,
+            "p99": 35854,
+            "max": 35854
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_45",
+          "group": 2,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.12,
+          "priceLatMs": {
+            "n": 344,
+            "mean": 2102.08,
+            "p50": 2098,
+            "p95": 2632,
+            "p99": 2758,
+            "max": 2784
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1000.18,
+            "p50": 1000,
+            "p95": 1218,
+            "p99": 1227,
+            "max": 1227
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.35,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 27762.92,
+            "p50": 28859,
+            "p95": 38036,
+            "p99": 38036,
+            "max": 38036
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_21",
+          "group": 18,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.26,
+          "priceLatMs": {
+            "n": 315,
+            "mean": 6172.83,
+            "p50": 6155,
+            "p95": 7378,
+            "p99": 7487,
+            "max": 7506
+          },
+          "paintLatMs": {
+            "n": 313,
+            "mean": 6192.08,
+            "p50": 6176,
+            "p95": 7393,
+            "p99": 7507,
+            "max": 7535
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.65,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 124,
+            "mean": 37360.19,
+            "p50": 37061,
+            "p95": 51551,
+            "p99": 52966,
+            "max": 53248
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_60",
+          "group": 17,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2093.71,
+            "p50": 2113,
+            "p95": 2478,
+            "p99": 2551,
+            "max": 2598
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.09,
+          "titleIntervalMs": {
+            "n": 37,
+            "mean": 918.97,
+            "p50": 1001,
+            "p95": 1202,
+            "p99": 1285,
+            "max": 1285
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.32,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 18685.08,
+            "p50": 20275,
+            "p95": 28447,
+            "p99": 28447,
+            "max": 28447
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_36",
+          "group": 13,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.06,
+          "priceLatMs": {
+            "n": 342,
+            "mean": 2092.31,
+            "p50": 2072,
+            "p95": 2539,
+            "p99": 2606,
+            "max": 2632
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1000.03,
+            "p50": 1001,
+            "p95": 1244,
+            "p99": 1266,
+            "max": 1266
+          },
+          "titleEchoesPerAppSec": 0.32,
+          "titleEchoRatio": 0.32,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 33109.09,
+            "p50": 33448,
+            "p95": 42596,
+            "p99": 42596,
+            "max": 42596
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_5",
+          "group": 2,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.26,
+          "priceLatMs": {
+            "n": 315,
+            "mean": 6195.51,
+            "p50": 6180,
+            "p95": 7413,
+            "p99": 7522,
+            "max": 7532
+          },
+          "paintLatMs": {
+            "n": 313,
+            "mean": 6213.89,
+            "p50": 6214,
+            "p95": 7413,
+            "p99": 7545,
+            "max": 7562
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.62,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 123,
+            "mean": 37435.09,
+            "p50": 37039,
+            "p95": 51586,
+            "p99": 52994,
+            "max": 53287
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_55",
+          "group": 12,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.12,
+          "priceLatMs": {
+            "n": 344,
+            "mean": 2093.78,
+            "p50": 2077,
+            "p95": 2553,
+            "p99": 2599,
+            "max": 2702
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.03,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 973.14,
+            "p50": 1000,
+            "p95": 1175,
+            "p99": 1273,
+            "max": 1273
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.34,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 24297.83,
+            "p50": 25463,
+            "p95": 34572,
+            "p99": 34572,
+            "max": 34572
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_35",
+          "group": 12,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2073.35,
+            "p50": 2079,
+            "p95": 2484,
+            "p99": 2642,
+            "max": 2779
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.03,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 971.94,
+            "p50": 1000,
+            "p95": 1239,
+            "p99": 1318,
+            "max": 1318
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.34,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 31616.08,
+            "p50": 33273,
+            "p95": 41741,
+            "p99": 41741,
+            "max": 41741
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_28",
+          "group": 5,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 10.36,
+          "priceLatMs": {
+            "n": 342,
+            "mean": 2076.95,
+            "p50": 2096,
+            "p95": 2456,
+            "p99": 2505,
+            "max": 2585
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.09,
+          "titleIntervalMs": {
+            "n": 36,
+            "mean": 943.78,
+            "p50": 999,
+            "p95": 1221,
+            "p99": 1520,
+            "max": 1520
+          },
+          "titleEchoesPerAppSec": 0.33,
+          "titleEchoRatio": 0.31,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 32830.91,
+            "p50": 33110,
+            "p95": 42281,
+            "p99": 42281,
+            "max": 42281
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_41",
+          "group": 18,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.06,
+          "priceLatMs": {
+            "n": 342,
+            "mean": 2087.8,
+            "p50": 2095,
+            "p95": 2480,
+            "p99": 2640,
+            "max": 2825
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1000.26,
+            "p50": 1000,
+            "p95": 1306,
+            "p99": 1310,
+            "max": 1310
+          },
+          "titleEchoesPerAppSec": 0.32,
+          "titleEchoRatio": 0.32,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 27282.27,
+            "p50": 27717,
+            "p95": 36558,
+            "p99": 36558,
+            "max": 36558
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_32",
+          "group": 9,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 25,
+          "priceMsgsPerAppSec": 13.68,
+          "priceLatMs": {
+            "n": 342,
+            "mean": 2079.93,
+            "p50": 2073,
+            "p95": 2485,
+            "p99": 2562,
+            "max": 2658
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.48,
+          "titleIntervalMs": {
+            "n": 37,
+            "mean": 918.95,
+            "p50": 1000,
+            "p95": 1303,
+            "p99": 1353,
+            "max": 1353
+          },
+          "titleEchoesPerAppSec": 0.56,
+          "titleEchoRatio": 0.38,
+          "titleEchoLatMs": {
+            "n": 14,
+            "mean": 31815.07,
+            "p50": 33083,
+            "p95": 42614,
+            "p99": 42614,
+            "max": 42614
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_27",
+          "group": 4,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2104.52,
+            "p50": 2091,
+            "p95": 2570,
+            "p99": 2618,
+            "max": 2691
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.03,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 971.4,
+            "p50": 999,
+            "p95": 1217,
+            "p99": 1367,
+            "max": 1367
+          },
+          "titleEchoesPerAppSec": 0.32,
+          "titleEchoRatio": 0.31,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 33682.91,
+            "p50": 34257,
+            "p95": 43017,
+            "p99": 43017,
+            "max": 43017
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_53",
+          "group": 10,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.12,
+          "priceLatMs": {
+            "n": 344,
+            "mean": 2061.69,
+            "p50": 2034,
+            "p95": 2525,
+            "p99": 2579,
+            "max": 2664
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.09,
+          "titleIntervalMs": {
+            "n": 37,
+            "mean": 919.84,
+            "p50": 999,
+            "p95": 1165,
+            "p99": 1171,
+            "max": 1171
+          },
+          "titleEchoesPerAppSec": 0.38,
+          "titleEchoRatio": 0.35,
+          "titleEchoLatMs": {
+            "n": 13,
+            "mean": 24274.62,
+            "p50": 23553,
+            "p95": 34335,
+            "p99": 34335,
+            "max": 34335
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_34",
+          "group": 11,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2239.41,
+            "p50": 2254,
+            "p95": 2603,
+            "p99": 2661,
+            "max": 2742
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 1001.53,
+            "p50": 1000,
+            "p95": 1109,
+            "p99": 1118,
+            "max": 1118
+          },
+          "titleEchoesPerAppSec": 0.32,
+          "titleEchoRatio": 0.32,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 34437.36,
+            "p50": 34770,
+            "p95": 44928,
+            "p99": 44928,
+            "max": 44928
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_23",
+          "group": 0,
+          "slot": 1,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 343,
+            "mean": 2090.38,
+            "p50": 2089,
+            "p95": 2592,
+            "p99": 2658,
+            "max": 2699
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.09,
+          "titleIntervalMs": {
+            "n": 37,
+            "mean": 918.3,
+            "p50": 999,
+            "p95": 1173,
+            "p99": 1200,
+            "max": 1200
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.32,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 32600.58,
+            "p50": 33442,
+            "p95": 42495,
+            "p99": 42495,
+            "max": 42495
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_57",
+          "group": 14,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 10.06,
+          "priceLatMs": {
+            "n": 342,
+            "mean": 2082.97,
+            "p50": 2073,
+            "p95": 2461,
+            "p99": 2540,
+            "max": 2580
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 34,
+            "mean": 999.56,
+            "p50": 998,
+            "p95": 1199,
+            "p99": 1201,
+            "max": 1201
+          },
+          "titleEchoesPerAppSec": 0.35,
+          "titleEchoRatio": 0.35,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 23649.83,
+            "p50": 25350,
+            "p95": 33877,
+            "p99": 33877,
+            "max": 33877
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_20",
+          "group": 17,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.26,
+          "priceLatMs": {
+            "n": 315,
+            "mean": 6255.25,
+            "p50": 6236,
+            "p95": 7495,
+            "p99": 7593,
+            "max": 7611
+          },
+          "paintLatMs": {
+            "n": 315,
+            "mean": 6273.09,
+            "p50": 6259,
+            "p95": 7495,
+            "p99": 7609,
+            "max": 7634
+          },
+          "titleWritesPerAppSec": 33.35,
+          "titleIntervalMs": {
+            "n": 1134,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 32
+          },
+          "titleEchoesPerAppSec": 3.59,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 122,
+            "mean": 37594.93,
+            "p50": 37323,
+            "p95": 51842,
+            "p99": 53272,
+            "max": 53557
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_3",
+          "group": 0,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.29,
+          "priceLatMs": {
+            "n": 316,
+            "mean": 6189.1,
+            "p50": 6167,
+            "p95": 7401,
+            "p99": 7504,
+            "max": 7517
+          },
+          "paintLatMs": {
+            "n": 315,
+            "mean": 6206.98,
+            "p50": 6189,
+            "p95": 7413,
+            "p99": 7514,
+            "max": 7559
+          },
+          "titleWritesPerAppSec": 33.35,
+          "titleIntervalMs": {
+            "n": 1134,
+            "mean": 30,
+            "p50": 30,
+            "p95": 30,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.65,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 124,
+            "mean": 37473.41,
+            "p50": 37194,
+            "p95": 51710,
+            "p99": 53116,
+            "max": 53416
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_15",
+          "group": 12,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.26,
+          "priceLatMs": {
+            "n": 315,
+            "mean": 6223.85,
+            "p50": 6182,
+            "p95": 7446,
+            "p99": 7528,
+            "max": 7544
+          },
+          "paintLatMs": {
+            "n": 312,
+            "mean": 6242.9,
+            "p50": 6207,
+            "p95": 7477,
+            "p99": 7541,
+            "max": 7560
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 30,
+            "p99": 30,
+            "max": 33
+          },
+          "titleEchoesPerAppSec": 3.62,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 123,
+            "mean": 37852.07,
+            "p50": 37328,
+            "p95": 52054,
+            "p99": 53458,
+            "max": 53685
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_12",
+          "group": 9,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 314,
+            "mean": 6305.93,
+            "p50": 6267,
+            "p95": 7538,
+            "p99": 7614,
+            "max": 7632
+          },
+          "paintLatMs": {
+            "n": 312,
+            "mean": 6324.78,
+            "p50": 6303,
+            "p95": 7538,
+            "p99": 7635,
+            "max": 7652
+          },
+          "titleWritesPerAppSec": 33.35,
+          "titleIntervalMs": {
+            "n": 1134,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 32
+          },
+          "titleEchoesPerAppSec": 3.56,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 121,
+            "mean": 37927.55,
+            "p50": 37450,
+            "p95": 52155,
+            "p99": 53569,
+            "max": 53819
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_22",
+          "group": 19,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.26,
+          "priceLatMs": {
+            "n": 315,
+            "mean": 6280.23,
+            "p50": 6237,
+            "p95": 7512,
+            "p99": 7586,
+            "max": 7601
+          },
+          "paintLatMs": {
+            "n": 310,
+            "mean": 6296.52,
+            "p50": 6260,
+            "p95": 7512,
+            "p99": 7592,
+            "max": 7634
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 32
+          },
+          "titleEchoesPerAppSec": 3.56,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 121,
+            "mean": 38009.76,
+            "p50": 37456,
+            "p95": 52131,
+            "p99": 53549,
+            "max": 53820
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_9",
+          "group": 6,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.26,
+          "priceLatMs": {
+            "n": 315,
+            "mean": 6225.82,
+            "p50": 6167,
+            "p95": 7435,
+            "p99": 7518,
+            "max": 7534
+          },
+          "paintLatMs": {
+            "n": 313,
+            "mean": 6242.01,
+            "p50": 6204,
+            "p95": 7436,
+            "p99": 7530,
+            "max": 7559
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 32
+          },
+          "titleEchoesPerAppSec": 3.62,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 123,
+            "mean": 37939.69,
+            "p50": 37386,
+            "p95": 52121,
+            "p99": 53542,
+            "max": 53754
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_6",
+          "group": 3,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.26,
+          "priceLatMs": {
+            "n": 315,
+            "mean": 6303.85,
+            "p50": 6255,
+            "p95": 7532,
+            "p99": 7614,
+            "max": 7632
+          },
+          "paintLatMs": {
+            "n": 311,
+            "mean": 6327.15,
+            "p50": 6301,
+            "p95": 7552,
+            "p99": 7616,
+            "max": 7646
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 32
+          },
+          "titleEchoesPerAppSec": 3.53,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 120,
+            "mean": 38025.79,
+            "p50": 37584,
+            "p95": 52373,
+            "p99": 53499,
+            "max": 53773
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_18",
+          "group": 15,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 314,
+            "mean": 6294.65,
+            "p50": 6247,
+            "p95": 7526,
+            "p99": 7600,
+            "max": 7617
+          },
+          "paintLatMs": {
+            "n": 312,
+            "mean": 6310.66,
+            "p50": 6265,
+            "p95": 7535,
+            "p99": 7621,
+            "max": 7643
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 30,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.56,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 121,
+            "mean": 37930.16,
+            "p50": 37417,
+            "p95": 52084,
+            "p99": 53506,
+            "max": 53776
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_10",
+          "group": 7,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 314,
+            "mean": 6298.67,
+            "p50": 6240,
+            "p95": 7530,
+            "p99": 7602,
+            "max": 7625
+          },
+          "paintLatMs": {
+            "n": 311,
+            "mean": 6321.04,
+            "p50": 6283,
+            "p95": 7530,
+            "p99": 7624,
+            "max": 7651
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 30,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.56,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 121,
+            "mean": 38214.75,
+            "p50": 37593,
+            "p95": 52389,
+            "p99": 53819,
+            "max": 54077
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_16",
+          "group": 13,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 314,
+            "mean": 6316.18,
+            "p50": 6262,
+            "p95": 7549,
+            "p99": 7617,
+            "max": 7646
+          },
+          "paintLatMs": {
+            "n": 312,
+            "mean": 6335.09,
+            "p50": 6294,
+            "p95": 7549,
+            "p99": 7641,
+            "max": 7681
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.56,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 121,
+            "mean": 38115.93,
+            "p50": 37540,
+            "p95": 52342,
+            "p99": 53737,
+            "max": 54026
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_13",
+          "group": 10,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.26,
+          "priceLatMs": {
+            "n": 315,
+            "mean": 6232.35,
+            "p50": 6171,
+            "p95": 7445,
+            "p99": 7519,
+            "max": 7525
+          },
+          "paintLatMs": {
+            "n": 314,
+            "mean": 6249.22,
+            "p50": 6202,
+            "p95": 7481,
+            "p99": 7536,
+            "max": 7557
+          },
+          "titleWritesPerAppSec": 33.35,
+          "titleIntervalMs": {
+            "n": 1134,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 32
+          },
+          "titleEchoesPerAppSec": 3.65,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 124,
+            "mean": 38042.42,
+            "p50": 37530,
+            "p95": 52349,
+            "p99": 53713,
+            "max": 53989
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_7",
+          "group": 4,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 34,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 314,
+            "mean": 6238.31,
+            "p50": 6176,
+            "p95": 7445,
+            "p99": 7511,
+            "max": 7516
+          },
+          "paintLatMs": {
+            "n": 313,
+            "mean": 6255.89,
+            "p50": 6220,
+            "p95": 7472,
+            "p99": 7536,
+            "max": 7566
+          },
+          "titleWritesPerAppSec": 33.32,
+          "titleIntervalMs": {
+            "n": 1133,
+            "mean": 30,
+            "p50": 30,
+            "p95": 30,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.62,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 123,
+            "mean": 38051.68,
+            "p50": 37443,
+            "p95": 52251,
+            "p99": 53627,
+            "max": 53880
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_19",
+          "group": 16,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 305,
+            "mean": 6211.4,
+            "p50": 6177,
+            "p95": 7381,
+            "p99": 7515,
+            "max": 7522
+          },
+          "paintLatMs": {
+            "n": 302,
+            "mean": 6228.62,
+            "p50": 6198,
+            "p95": 7414,
+            "p99": 7522,
+            "max": 7565
+          },
+          "titleWritesPerAppSec": 33.33,
+          "titleIntervalMs": {
+            "n": 1100,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 32
+          },
+          "titleEchoesPerAppSec": 3.64,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 120,
+            "mean": 37697.54,
+            "p50": 37316,
+            "p95": 51732,
+            "p99": 52882,
+            "max": 53155
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_14",
+          "group": 11,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 305,
+            "mean": 6280.75,
+            "p50": 6251,
+            "p95": 7467,
+            "p99": 7596,
+            "max": 7603
+          },
+          "paintLatMs": {
+            "n": 302,
+            "mean": 6297.42,
+            "p50": 6280,
+            "p95": 7500,
+            "p99": 7597,
+            "max": 7655
+          },
+          "titleWritesPerAppSec": 33.33,
+          "titleIntervalMs": {
+            "n": 1100,
+            "mean": 30,
+            "p50": 30,
+            "p95": 30,
+            "p99": 31,
+            "max": 34
+          },
+          "titleEchoesPerAppSec": 3.58,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 118,
+            "mean": 37845.77,
+            "p50": 37457,
+            "p95": 51908,
+            "p99": 53046,
+            "max": 53326
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_11",
+          "group": 8,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 305,
+            "mean": 6215.72,
+            "p50": 6181,
+            "p95": 7378,
+            "p99": 7516,
+            "max": 7522
+          },
+          "paintLatMs": {
+            "n": 302,
+            "mean": 6233.54,
+            "p50": 6199,
+            "p95": 7415,
+            "p99": 7522,
+            "max": 7565
+          },
+          "titleWritesPerAppSec": 33.33,
+          "titleIntervalMs": {
+            "n": 1100,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 32
+          },
+          "titleEchoesPerAppSec": 3.64,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 120,
+            "mean": 37758.13,
+            "p50": 37343,
+            "p95": 51823,
+            "p99": 52960,
+            "max": 53233
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_8",
+          "group": 5,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 305,
+            "mean": 6301.85,
+            "p50": 6266,
+            "p95": 7477,
+            "p99": 7603,
+            "max": 7613
+          },
+          "paintLatMs": {
+            "n": 303,
+            "mean": 6317.54,
+            "p50": 6283,
+            "p95": 7491,
+            "p99": 7613,
+            "max": 7652
+          },
+          "titleWritesPerAppSec": 33.33,
+          "titleIntervalMs": {
+            "n": 1100,
+            "mean": 30,
+            "p50": 30,
+            "p95": 30,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.55,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 117,
+            "mean": 37831.85,
+            "p50": 37434,
+            "p95": 51846,
+            "p99": 52950,
+            "max": 53219
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_4",
+          "group": 1,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 305,
+            "mean": 6301.26,
+            "p50": 6263,
+            "p95": 7487,
+            "p99": 7614,
+            "max": 7619
+          },
+          "paintLatMs": {
+            "n": 303,
+            "mean": 6319.79,
+            "p50": 6285,
+            "p95": 7523,
+            "p99": 7618,
+            "max": 7650
+          },
+          "titleWritesPerAppSec": 33.33,
+          "titleIntervalMs": {
+            "n": 1100,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.55,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 117,
+            "mean": 38043.47,
+            "p50": 37509,
+            "p95": 52036,
+            "p99": 53164,
+            "max": 53455
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_17",
+          "group": 14,
+          "slot": 0,
+          "selectedShare": 1,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 9.24,
+          "priceLatMs": {
+            "n": 305,
+            "mean": 6225.72,
+            "p50": 6185,
+            "p95": 7392,
+            "p99": 7513,
+            "max": 7519
+          },
+          "paintLatMs": {
+            "n": 304,
+            "mean": 6239.49,
+            "p50": 6213,
+            "p95": 7417,
+            "p99": 7514,
+            "max": 7519
+          },
+          "titleWritesPerAppSec": 33.33,
+          "titleIntervalMs": {
+            "n": 1100,
+            "mean": 30,
+            "p50": 30,
+            "p95": 31,
+            "p99": 31,
+            "max": 31
+          },
+          "titleEchoesPerAppSec": 3.64,
+          "titleEchoRatio": 0.11,
+          "titleEchoLatMs": {
+            "n": 120,
+            "mean": 37727.71,
+            "p50": 37344,
+            "p95": 51794,
+            "p99": 52931,
+            "max": 53216
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_54",
+          "group": 11,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 10.12,
+          "priceLatMs": {
+            "n": 334,
+            "mean": 2359.74,
+            "p50": 2367,
+            "p95": 2720,
+            "p99": 2802,
+            "max": 2819
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 33,
+            "mean": 1000.06,
+            "p50": 1000,
+            "p95": 1174,
+            "p99": 1217,
+            "max": 1217
+          },
+          "titleEchoesPerAppSec": 0.3,
+          "titleEchoRatio": 0.3,
+          "titleEchoLatMs": {
+            "n": 10,
+            "mean": 26584.9,
+            "p50": 27955,
+            "p95": 36677,
+            "p99": 36677,
+            "max": 36677
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_58",
+          "group": 15,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 333,
+            "mean": 2333.97,
+            "p50": 2355,
+            "p95": 2750,
+            "p99": 2825,
+            "max": 2831
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.15,
+          "titleIntervalMs": {
+            "n": 38,
+            "mean": 868.42,
+            "p50": 997,
+            "p95": 1111,
+            "p99": 1115,
+            "max": 1115
+          },
+          "titleEchoesPerAppSec": 0.3,
+          "titleEchoRatio": 0.26,
+          "titleEchoLatMs": {
+            "n": 10,
+            "mean": 25929.5,
+            "p50": 27553,
+            "p95": 35656,
+            "p99": 35656,
+            "max": 35656
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_48",
+          "group": 5,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 10.06,
+          "priceLatMs": {
+            "n": 332,
+            "mean": 2319.13,
+            "p50": 2304,
+            "p95": 2700,
+            "p99": 2770,
+            "max": 2782
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 33,
+            "mean": 999.97,
+            "p50": 1000,
+            "p95": 1087,
+            "p99": 1090,
+            "max": 1090
+          },
+          "titleEchoesPerAppSec": 0.33,
+          "titleEchoRatio": 0.33,
+          "titleEchoLatMs": {
+            "n": 11,
+            "mean": 26651.73,
+            "p50": 26912,
+            "p95": 35653,
+            "p99": 35653,
+            "max": 35653
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_50",
+          "group": 7,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 333,
+            "mean": 2381.29,
+            "p50": 2370,
+            "p95": 2773,
+            "p99": 2846,
+            "max": 2859
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 33,
+            "mean": 999.91,
+            "p50": 1000,
+            "p95": 1051,
+            "p99": 1153,
+            "max": 1153
+          },
+          "titleEchoesPerAppSec": 0.3,
+          "titleEchoRatio": 0.3,
+          "titleEchoLatMs": {
+            "n": 10,
+            "mean": 28272.5,
+            "p50": 29698,
+            "p95": 38560,
+            "p99": 38560,
+            "max": 38560
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_52",
+          "group": 9,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 10.12,
+          "priceLatMs": {
+            "n": 334,
+            "mean": 2341.97,
+            "p50": 2358,
+            "p95": 2676,
+            "p99": 2745,
+            "max": 2776
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1.06,
+          "titleIntervalMs": {
+            "n": 35,
+            "mean": 943.89,
+            "p50": 999,
+            "p95": 1063,
+            "p99": 1077,
+            "max": 1077
+          },
+          "titleEchoesPerAppSec": 0.36,
+          "titleEchoRatio": 0.34,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 26368.17,
+            "p50": 26892,
+            "p95": 37927,
+            "p99": 37927,
+            "max": 37927
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        },
+        {
+          "id": "53380_44",
+          "group": 1,
+          "slot": 2,
+          "selectedShare": 0,
+          "appSeconds": 33,
+          "priceMsgsPerAppSec": 10.09,
+          "priceLatMs": {
+            "n": 333,
+            "mean": 2348.47,
+            "p50": 2361,
+            "p95": 2693,
+            "p99": 2790,
+            "max": 2806
+          },
+          "paintLatMs": {
+            "n": 0
+          },
+          "titleWritesPerAppSec": 1,
+          "titleIntervalMs": {
+            "n": 33,
+            "mean": 999.85,
+            "p50": 1000,
+            "p95": 1081,
+            "p99": 1146,
+            "max": 1146
+          },
+          "titleEchoesPerAppSec": 0.36,
+          "titleEchoRatio": 0.36,
+          "titleEchoLatMs": {
+            "n": 12,
+            "mean": 28699.42,
+            "p50": 28514,
+            "p95": 39557,
+            "p99": 39557,
+            "max": 39557
+          },
+          "longTasksPerAppSec": 0,
+          "longTaskMsPerAppSec": 0
+        }
+      ],
+      "processes": [
+        {
+          "pid": 38492,
+          "category": "gpu",
+          "kind": "GPU:GPU",
+          "cpu": 161.3,
+          "memMB": 368,
+          "privMB": 283,
+          "url": ""
+        },
+        {
+          "pid": 50208,
+          "category": "utility",
+          "kind": "Utility:Network Service",
+          "cpu": 98,
+          "memMB": 170,
+          "privMB": 110,
+          "url": ""
+        },
+        {
+          "pid": 53380,
+          "category": "main",
+          "kind": "Browser",
+          "cpu": 59.4,
+          "memMB": 404,
+          "privMB": 332,
+          "url": ""
+        },
+        {
+          "pid": 26668,
+          "category": "gateway",
+          "kind": "Utility:io-connect-gateway",
+          "cpu": 42.8,
+          "memMB": 1592,
+          "privMB": 1768,
+          "url": ""
+        },
+        {
+          "pid": 51780,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 15.3,
+          "memMB": 155,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 74308,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 15,
+          "memMB": 155,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 65580,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 15,
+          "memMB": 127,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 39496,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 14.9,
+          "memMB": 127,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 35712,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 14.6,
+          "memMB": 154,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 30252,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 14.4,
+          "memMB": 155,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 32560,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 14,
+          "memMB": 154,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 65836,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 14,
+          "memMB": 155,
+          "privMB": 83,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 5544,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 14,
+          "memMB": 128,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 30700,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13.9,
+          "memMB": 128,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 5164,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13.8,
+          "memMB": 155,
+          "privMB": 81,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 63340,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13.7,
+          "memMB": 130,
+          "privMB": 57,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 39236,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13.7,
+          "memMB": 154,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 32480,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13.6,
+          "memMB": 127,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 3268,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13.6,
+          "memMB": 127,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 42832,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13.3,
+          "memMB": 155,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 45760,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13.2,
+          "memMB": 155,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 48092,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13.1,
+          "memMB": 154,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 39928,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13,
+          "memMB": 130,
+          "privMB": 51,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 31724,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13,
+          "memMB": 135,
+          "privMB": 56,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 58452,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13,
+          "memMB": 130,
+          "privMB": 52,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 66704,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 13,
+          "memMB": 155,
+          "privMB": 82,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 13480,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.6,
+          "memMB": 129,
+          "privMB": 50,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 79304,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.6,
+          "memMB": 126,
+          "privMB": 46,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 42724,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.6,
+          "memMB": 130,
+          "privMB": 57,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 14292,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.5,
+          "memMB": 130,
+          "privMB": 51,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 67752,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.4,
+          "memMB": 131,
+          "privMB": 53,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 41468,
+          "category": "otherRenderers",
+          "kind": "Tab",
+          "cpu": 12.4,
+          "memMB": 151,
+          "privMB": 75,
+          "url": "assets/app-launchpad/index.html"
+        },
+        {
+          "pid": 796,
+          "category": "launcher",
+          "kind": "Tab",
+          "cpu": 12.4,
+          "memMB": 125,
+          "privMB": 55,
+          "url": "spikes/price-ticker/launcher.html"
+        },
+        {
+          "pid": 50648,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.3,
+          "memMB": 133,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 58308,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.1,
+          "memMB": 128,
+          "privMB": 48,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 40096,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.1,
+          "memMB": 131,
+          "privMB": 51,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 53236,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.1,
+          "memMB": 127,
+          "privMB": 47,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 54752,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.1,
+          "memMB": 127,
+          "privMB": 48,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 3852,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12.1,
+          "memMB": 137,
+          "privMB": 58,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 28216,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12,
+          "memMB": 127,
+          "privMB": 48,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 47776,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 12,
+          "memMB": 129,
+          "privMB": 51,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 51496,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.9,
+          "memMB": 127,
+          "privMB": 48,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 35064,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.9,
+          "memMB": 129,
+          "privMB": 51,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 43108,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.8,
+          "memMB": 134,
+          "privMB": 55,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 75232,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.7,
+          "memMB": 129,
+          "privMB": 50,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 49904,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.7,
+          "memMB": 126,
+          "privMB": 47,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 45012,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.7,
+          "memMB": 130,
+          "privMB": 51,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 42780,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.7,
+          "memMB": 140,
+          "privMB": 61,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 76048,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.7,
+          "memMB": 126,
+          "privMB": 48,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 71296,
+          "category": "otherRenderers",
+          "kind": "Tab",
+          "cpu": 11.7,
+          "memMB": 142,
+          "privMB": 71,
+          "url": "assets/components/index.html#/channel-selector"
+        },
+        {
+          "pid": 26816,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.6,
+          "memMB": 137,
+          "privMB": 60,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 69344,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.5,
+          "memMB": 128,
+          "privMB": 48,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 32500,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.5,
+          "memMB": 133,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 38996,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.2,
+          "memMB": 126,
+          "privMB": 48,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 53972,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 11.1,
+          "memMB": 129,
+          "privMB": 50,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 70920,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.9,
+          "memMB": 133,
+          "privMB": 55,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 35808,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.9,
+          "memMB": 135,
+          "privMB": 57,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 2492,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.8,
+          "memMB": 130,
+          "privMB": 50,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 58644,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.7,
+          "memMB": 135,
+          "privMB": 55,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 51068,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.6,
+          "memMB": 137,
+          "privMB": 58,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 56932,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.6,
+          "memMB": 130,
+          "privMB": 52,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 72660,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.4,
+          "memMB": 131,
+          "privMB": 52,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 31424,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.3,
+          "memMB": 133,
+          "privMB": 55,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 68960,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.3,
+          "memMB": 127,
+          "privMB": 49,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 59544,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 10.1,
+          "memMB": 132,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 15644,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 9.6,
+          "memMB": 127,
+          "privMB": 48,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 47680,
+          "category": "priceApps",
+          "kind": "Tab",
+          "cpu": 8.4,
+          "memMB": 133,
+          "privMB": 54,
+          "url": "spikes/price-ticker/app.html"
+        },
+        {
+          "pid": 69072,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 6,
+          "memMB": 151,
+          "privMB": 72,
+          "url": "blob:file:///5fd407d6-e6fd-4672-96db-af33478a7564 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 45300,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 6,
+          "memMB": 145,
+          "privMB": 69,
+          "url": "blob:file:///abcece76-682b-4bf8-b8de-8820ff3b4c82 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 64036,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5.9,
+          "memMB": 149,
+          "privMB": 70,
+          "url": "blob:file:///415e45e8-501c-4c1f-84f9-315f767cbdf2 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 52104,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5.9,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///1067dd06-9bf0-42db-9f1c-9260a9950e37 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 27156,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5.6,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///c7ce87b6-5f8b-4865-a5e9-7f0874749b7b | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 61960,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5.6,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///588a924f-71be-4ddb-9817-003d78494600 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 27516,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5.6,
+          "memMB": 149,
+          "privMB": 70,
+          "url": "blob:file:///1505fa00-0443-4edc-9212-1bbe36a35e36 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 35248,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5.6,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///e006ec41-829d-423b-9e59-7593d3ab4681 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 62552,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5.4,
+          "memMB": 149,
+          "privMB": 70,
+          "url": "blob:file:///6aa019c1-8221-4752-a4bc-52332849c792 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 20528,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5.3,
+          "memMB": 147,
+          "privMB": 70,
+          "url": "blob:file:///1157f2cc-1218-4019-9cae-431ab26dbdfb | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 59676,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///67a688b8-cf53-4381-9f78-27f655ea4bb0 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 55480,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///5d33ce01-b692-41f2-a2f7-aa7560e12aa6 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 68072,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 5,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///d6d5ddd7-0d23-456c-8686-4a6efbe7bd62 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 77196,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 4.9,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///ac7b3194-85d3-4215-8446-7dfaa2ad1f6e | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 45284,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 4.8,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///fbde61f0-a1c4-406c-b8f7-205a01cf65df | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 47948,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 4.8,
+          "memMB": 146,
+          "privMB": 69,
+          "url": "blob:file:///46feb746-efee-4432-8c45-5d0baef22022 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 42548,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 4.6,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "assets/webGroups/app-native/index.html | blob:file:///f7a7add4-afae-4add-8539-5455f4a9a1c8"
+        },
+        {
+          "pid": 70056,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 4.4,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///209326e3-30d2-43ed-ab92-73eb747f4621 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 72012,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 4.4,
+          "memMB": 148,
+          "privMB": 69,
+          "url": "blob:file:///47aca3e5-0370-4780-b525-db68f8964560 | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 31756,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 4.1,
+          "memMB": 149,
+          "privMB": 69,
+          "url": "blob:file:///4f149ada-0add-4eab-84d6-ae32645bcbbf | assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 13960,
+          "category": "otherRenderers",
+          "kind": "Tab",
+          "cpu": 0.1,
+          "memMB": 208,
+          "privMB": 141,
+          "url": "about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank | about:blank"
+        },
+        {
+          "pid": 58348,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 0,
+          "memMB": 125,
+          "privMB": 47,
+          "url": "assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 55856,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 0,
+          "memMB": 125,
+          "privMB": 46,
+          "url": "assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 40668,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 0,
+          "memMB": 125,
+          "privMB": 47,
+          "url": "assets/webGroups/app-native/index.html"
+        },
+        {
+          "pid": 17428,
+          "category": "otherRenderers",
+          "kind": "Tab",
+          "cpu": 0,
+          "memMB": 110,
+          "privMB": 37,
+          "url": "assets/loader/index.html"
+        },
+        {
+          "pid": 72792,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 0,
+          "memMB": 90,
+          "privMB": 21,
+          "url": "assets/webGroups/placeholder/index.html"
+        },
+        {
+          "pid": 34176,
+          "category": "otherRenderers",
+          "kind": "Tab",
+          "cpu": 0,
+          "memMB": 90,
+          "privMB": 20,
+          "url": "about:blank"
+        },
+        {
+          "pid": 57712,
+          "category": "otherRenderers",
+          "kind": "Tab",
+          "cpu": 0,
+          "memMB": 91,
+          "privMB": 23,
+          "url": "assets/placeholder/index.html"
+        },
+        {
+          "pid": 32548,
+          "category": "webGroupFrames",
+          "kind": "Tab",
+          "cpu": 0,
+          "memMB": 88,
+          "privMB": 21,
+          "url": "assets/webGroups/placeholder/index.html"
+        },
+        {
+          "pid": 78788,
+          "category": "otherRenderers",
+          "kind": "Tab",
+          "cpu": 0,
+          "memMB": 90,
+          "privMB": 23,
+          "url": "about:blank"
+        },
+        {
+          "pid": 52464,
+          "category": "other:electron.exe",
+          "kind": "electron.exe",
+          "cpu": 0,
+          "memMB": 77,
+          "privMB": 9,
+          "url": ""
+        }
+      ],
+      "profile": "spikes\\price-ticker\\results\\diag-60-run1-main.cpuprofile",
+      "profileTop": {
+        "sampledS": 30.3,
+        "jsBusyPct": 23.9,
+        "gcPct": 0,
+        "programPct": 2,
+        "functions": [
+          {
+            "pct": 6.6,
+            "name": "writev (native):0"
+          },
+          {
+            "pct": 2.9,
+            "name": "send (native):0"
+          },
+          {
+            "pct": 1,
+            "name": "_mask lib/buffer-util.js:45"
+          },
+          {
+            "pct": 0.7,
+            "name": "(anonymous) lib/index.js:68"
+          },
+          {
+            "pct": 0.7,
+            "name": "send app/webGroups/handlers/pageCommunication.js:249"
+          },
+          {
+            "pct": 0.5,
+            "name": "createStringMessage dist/desktop.umd.js:3323"
+          },
+          {
+            "pct": 0.5,
+            "name": "getOSProcessId (native):0"
+          },
+          {
+            "pct": 0.4,
+            "name": "send lib/sender.js:351"
+          },
+          {
+            "pct": 0.3,
+            "name": "isDestroyed (native):0"
+          },
+          {
+            "pct": 0.3,
+            "name": "(anonymous) (native):0"
+          },
+          {
+            "pct": 0.3,
+            "name": "executeQueue app/utils/asyncSequelizer.js:110"
+          },
+          {
+            "pct": 0.2,
+            "name": "(anonymous) app/windows/win/electronStickyWindow.js:804"
+          },
+          {
+            "pct": 0.2,
+            "name": "AsyncContextFrame node:internal/async_context_frame:43"
+          },
+          {
+            "pct": 0.2,
+            "name": "get isValid app/windows/container/base.js:95"
+          },
+          {
+            "pct": 0.2,
+            "name": "utf8Write node:internal/buffer:988"
+          },
+          {
+            "pct": 0.2,
+            "name": "getTitle (native):0"
+          },
+          {
+            "pct": 0.2,
+            "name": "(anonymous) app/windows/win/baseWindow.js:48"
+          },
+          {
+            "pct": 0.2,
+            "name": "assignValue dist/desktop.umd.js:7712"
+          },
+          {
+            "pct": 0.2,
+            "name": "getWindowProperties app/webGroups/helpers/content.js:201"
+          },
+          {
+            "pct": 0.2,
+            "name": "execute lib/index.js:58"
+          },
+          {
+            "pct": 0.1,
+            "name": "get syncTitleWithDocumentTitle app/windows/win/electronStickyWindow.js:164"
+          },
+          {
+            "pct": 0.1,
+            "name": "writevGeneric node:internal/stream_base_commons:72"
+          },
+          {
+            "pct": 0.1,
+            "name": "(anonymous) app/workspaces/handlers/window.js:23"
+          },
+          {
+            "pct": 0.1,
+            "name": "sendFireAndForget dist/desktop.umd.js:2678"
+          },
+          {
+            "pct": 0.1,
+            "name": "emit node:events:489"
+          }
+        ],
+        "files": [
+          {
+            "pct": 10.9,
+            "name": "(native)"
+          },
+          {
+            "pct": 1.7,
+            "name": "dist/desktop.umd.js"
+          },
+          {
+            "pct": 1,
+            "name": "lib/buffer-util.js"
+          },
+          {
+            "pct": 0.9,
+            "name": "lib/index.js"
+          },
+          {
+            "pct": 0.7,
+            "name": "app/webGroups/handlers/pageCommunication.js"
+          },
+          {
+            "pct": 0.7,
+            "name": "app/windows/win/electronStickyWindow.js"
+          },
+          {
+            "pct": 0.6,
+            "name": "lib/sender.js"
+          },
+          {
+            "pct": 0.5,
+            "name": "app/windows/win/baseWindow.js"
+          },
+          {
+            "pct": 0.5,
+            "name": "app/utils/asyncSequelizer.js"
+          },
+          {
+            "pct": 0.3,
+            "name": "streams/writable"
+          },
+          {
+            "pct": 0.3,
+            "name": "node:internal/buffer"
+          },
+          {
+            "pct": 0.2,
+            "name": "node:internal/async_context_frame"
+          },
+          {
+            "pct": 0.2,
+            "name": "app/windows/win/baseStickyWindow.js"
+          },
+          {
+            "pct": 0.2,
+            "name": "app/webGroups/group.js"
+          },
+          {
+            "pct": 0.2,
+            "name": "app/windows/container/base.js"
+          },
+          {
+            "pct": 0.2,
+            "name": "app/workspaces/handlers/window.js"
+          },
+          {
+            "pct": 0.2,
+            "name": "app/windows/win/handlers/title/titleHandler.js"
+          },
+          {
+            "pct": 0.2,
+            "name": "app/webGroups/utils.js"
+          },
+          {
+            "pct": 0.2,
+            "name": "app/webGroups/helpers/content.js"
+          },
+          {
+            "pct": 0.2,
+            "name": "node:internal/stream_base_commons"
+          },
+          {
+            "pct": 0.1,
+            "name": "app/webGroups/container/universal.js"
+          },
+          {
+            "pct": 0.1,
+            "name": "app/otel/utils/observableRegistry.js"
+          },
+          {
+            "pct": 0.1,
+            "name": "node:events"
+          },
+          {
+            "pct": 0.1,
+            "name": "app/windows/win/host/stickyBrowserView.js"
+          },
+          {
+            "pct": 0.1,
+            "name": "app/pages/printPreview/printPreview.viewerReady.js"
+          }
+        ]
+      }
+    }
+  ]
+}

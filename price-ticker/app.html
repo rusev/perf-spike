@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Price ticker</title>
+    <style>
+        :root { color-scheme: dark; }
+        body { margin: 0; font-family: Segoe UI, Arial, sans-serif; background: #15181d; color: #e6e6e6; }
+        .wrap { padding: 10px 14px; }
+        .sym { font-size: 13px; opacity: .7; letter-spacing: .08em; }
+        .price { font-size: 34px; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .up { color: #3ccf7a; }
+        .down { color: #ff5d5d; }
+        canvas { width: 100%; height: 60px; display: block; margin-top: 6px; }
+        .stats { font-size: 11px; opacity: .65; font-variant-numeric: tabular-nums; margin-top: 6px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="sym" id="sym">-</div>
+    <div class="price" id="price">-</div>
+    <canvas id="spark" width="400" height="60"></canvas>
+    <div class="stats" id="stats">connecting...</div>
+</div>
+<script>
+// Price-ticker spike app. Receives a price every ~100ms over a plain WebSocket and writes document.title (the price)
+// every TITLE_INTERVAL ms. Every write carries an invisible sequence number so the title always changes (Chromium
+// drops no-op writes) and so the round trip doc.title -> io.CD -> window title-changed event -> this app can be timed.
+// Raw samples are reported to the server once a second; the server does the aggregation.
+(async function () {
+    const params = new URLSearchParams(location.search);
+    let glue;
+    let ctx = {};
+    try {
+        const factory = window.IODesktop || window.Glue;
+        glue = factory ? await factory({ windows: true, appManager: "full" }) : undefined;
+        ctx = (glue && glue.appManager.myInstance && glue.appManager.myInstance.context) || {};
+    } catch (e) {
+        console.error("io.Connect init failed", e);
+    }
+
+    const symbol = ctx.symbol || params.get("symbol") || "SYM" + Math.floor(Math.random() * 1000);
+    const titleIntervalMs = Number(ctx.titleIntervalMs ?? params.get("titleInterval") ?? 30);
+    const wsUrl = ctx.wsUrl || params.get("ws") || "ws://127.0.0.1:8787";
+    const echo = ctx.echo !== false;
+    const myWin = glue && glue.windows.my();
+    const id = (myWin && myWin.id) || ("local-" + Math.random().toString(36).slice(2));
+
+    document.getElementById("sym").textContent = `${symbol}  ·  group ${ctx.group ?? "-"} / tab ${ctx.slot ?? "-"}`;
+
+    // ---- samples for the current 1s window ----
+    let cur = fresh();
+    function fresh() {
+        return { priceMsgs: 0, priceLat: [], paintLat: [], titleWrites: 0, titleInterval: [], titleEchoes: 0, titleEchoLat: [], titleFreshLat: [], longTasks: 0, longTaskMs: 0 };
+    }
+
+    // ---- long tasks ----
+    try {
+        new PerformanceObserver((list) => {
+            for (const e of list.getEntries()) {
+                cur.longTasks++;
+                cur.longTaskMs += e.duration;
+            }
+        }).observe({ type: "longtask", buffered: false });
+    } catch { /* not supported */ }
+
+    // ---- price feed ----
+    const priceEl = document.getElementById("price");
+    const spark = document.getElementById("spark");
+    const g2d = spark.getContext("2d");
+    const history = [];
+    let lastPrice = 0;
+    let pendingPaint = null;
+    let ws;
+
+    function connect() {
+        ws = new WebSocket(wsUrl);
+        ws.onopen = () => ws.send(JSON.stringify({ type: "hello", role: "app", id, symbol, group: ctx.group, slot: ctx.slot }));
+        ws.onclose = () => setTimeout(connect, 500);
+        ws.onmessage = (ev) => {
+            const m = JSON.parse(ev.data);
+            if (m.type !== "price") {
+                return;
+            }
+            const now = Date.now();
+            cur.priceMsgs++;
+            cur.priceLat.push(now - m.serverTs);
+            priceEl.textContent = m.price.toFixed(2);
+            priceEl.className = "price " + (m.price >= lastPrice ? "up" : "down");
+            lastPrice = m.price;
+            history.push(m.price);
+            if (history.length > 100) {
+                history.shift();
+            }
+            drawSpark();
+            // time to the next frame = when the new price can be on screen (never fires while hidden)
+            if (pendingPaint === null) {
+                pendingPaint = m.serverTs;
+                requestAnimationFrame(() => {
+                    cur.paintLat.push(Date.now() - pendingPaint);
+                    pendingPaint = null;
+                });
+            }
+        };
+    }
+    connect();
+
+    function drawSpark() {
+        const w = spark.width, h = spark.height;
+        g2d.clearRect(0, 0, w, h);
+        if (history.length < 2) {
+            return;
+        }
+        let min = Infinity, max = -Infinity;
+        for (const p of history) { min = Math.min(min, p); max = Math.max(max, p); }
+        const span = max - min || 1;
+        g2d.strokeStyle = "#5b8dc9";
+        g2d.lineWidth = 1.5;
+        g2d.beginPath();
+        history.forEach((p, i) => {
+            const x = (i / (history.length - 1)) * w;
+            const y = h - ((p - min) / span) * (h - 4) - 2;
+            i ? g2d.lineTo(x, y) : g2d.moveTo(x, y);
+        });
+        g2d.stroke();
+    }
+
+    // ---- title writes + echo ----
+    // The visible title is just the price. Every write must still change it (Chromium drops a write that leaves the
+    // title unchanged, and the price only moves every 100ms), and the echo must identify the write - so the write's
+    // sequence number (mod 4096) is appended as 12 zero-width characters: U+200B = 0, U+200C = 1. They don't render.
+    const SENT_RING = 4096;
+    const ZW0 = "​", ZW1 = "‌";
+    const encodeSeq = (seq) => {
+        let s = "";
+        for (let b = 11; b >= 0; b--) s += (seq >> b) & 1 ? ZW1 : ZW0;
+        return s;
+    };
+    const decodeSeq = (title) => {
+        const tail = /[​‌]{12}$/.exec(title || "");
+        if (!tail) return undefined;
+        let v = 0;
+        for (const ch of tail[0]) v = (v << 1) | (ch === ZW1 ? 1 : 0);
+        return v;
+    };
+    const sentAt = new Float64Array(SENT_RING);
+    let titleSeq = 0;
+    let coveredSeq = 0; // newest write whose title (or a newer one) has come back as title-changed
+    let lastWrite = 0;
+    if (titleIntervalMs > 0) {
+        setInterval(() => {
+            const now = Date.now();
+            if (lastWrite) {
+                cur.titleInterval.push(now - lastWrite);
+            }
+            lastWrite = now;
+            titleSeq++;
+            sentAt[titleSeq % SENT_RING] = now;
+            document.title = `${lastPrice ? lastPrice.toFixed(2) : "-"}${encodeSeq(titleSeq % SENT_RING)}`;
+            cur.titleWrites++;
+        }, titleIntervalMs);
+    }
+    if (echo && myWin) {
+        myWin.onTitleChanged((title) => {
+            const seq = decodeSeq(title); // seq mod 4096; the ring holds the last 4096 writes (~2 min at 30ms)
+            if (seq === undefined) {
+                return;
+            }
+            const now = Date.now();
+            cur.titleEchoes++;
+            cur.titleEchoLat.push(now - sentAt[seq]);
+            // freshness: this echo shows write `full` (the newest write with this seq mod 4096), so every write up to
+            // it is now superseded or shown. Each such write waited (now - its write time) for a title at least as new
+            // to come back. A write never confirmed is never sampled, so read this with the echo ratio.
+            const full = titleSeq - ((titleSeq - seq + SENT_RING) % SENT_RING);
+            if (full > coveredSeq) {
+                for (let k = Math.max(coveredSeq + 1, full - SENT_RING + 1); k <= full; k++) {
+                    cur.titleFreshLat.push(now - sentAt[k % SENT_RING]);
+                }
+                coveredSeq = full;
+            }
+        });
+    }
+
+    // ---- report once a second ----
+    const statsEl = document.getElementById("stats");
+    setInterval(() => {
+        const selected = myWin ? myWin.isTabSelected !== false : document.visibilityState === "visible";
+        const report = { type: "stats", id, group: ctx.group, slot: ctx.slot, selected, visibility: document.visibilityState, ...cur };
+        if (ws && ws.readyState === 1) {
+            ws.send(JSON.stringify(report));
+        }
+        const p50 = (a) => a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] : "-";
+        statsEl.textContent = `prices ${cur.priceMsgs}/s · lat p50 ${p50(cur.priceLat)}ms · titles ${cur.titleWrites}/s · echo ${cur.titleEchoes}/s p50 ${p50(cur.titleEchoLat)}ms · ${selected ? "selected" : "background"}`;
+        cur = fresh();
+    }, 1000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+.bench/
+results/*.log
+results/*.cpuprofile

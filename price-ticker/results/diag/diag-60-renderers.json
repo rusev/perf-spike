@@ -1,0 +1,185 @@
+{
+  "at": "2026-11-11T12:39:09.828Z",
+  "seconds": 10,
+  "subjects": {
+    "selectedApp": {
+      "url": "spikes/price-ticker/app.html",
+      "recvPerSec": 66.5,
+      "recvKBPerSec": 13.8,
+      "sentPerSec": 1.1,
+      "bySocket": [
+        {
+          "socket": "(opened before recording)",
+          "framesPerSec": 66.5,
+          "KBPerSec": 13.8
+        }
+      ],
+      "byKind": [
+        {
+          "kind": "agm/event > TitleChanged",
+          "framesPerSec": 57.2,
+          "avgBytes": 234
+        },
+        {
+          "kind": "price feed",
+          "framesPerSec": 9.3,
+          "avgBytes": 85
+        }
+      ]
+    },
+    "backgroundApp": {
+      "url": "spikes/price-ticker/app.html",
+      "recvPerSec": 268.9,
+      "recvKBPerSec": 59.9,
+      "sentPerSec": 1.1,
+      "bySocket": [
+        {
+          "socket": "(opened before recording)",
+          "framesPerSec": 268.9,
+          "KBPerSec": 59.9
+        }
+      ],
+      "byKind": [
+        {
+          "kind": "agm/event > TitleChanged",
+          "framesPerSec": 258.7,
+          "avgBytes": 234
+        },
+        {
+          "kind": "price feed",
+          "framesPerSec": 10.2,
+          "avgBytes": 85
+        }
+      ]
+    },
+    "webGroupFrame": {
+      "url": "assets/webGroups/app-native/index.html",
+      "recvPerSec": 0,
+      "recvKBPerSec": 0,
+      "sentPerSec": 0,
+      "bySocket": [],
+      "byKind": []
+    }
+  },
+  "selectedAppProfile": {
+    "sampledS": 10.1,
+    "busyPct": 5.5,
+    "gcPct": 0.1,
+    "functions": [
+      {
+        "pct": 4.5,
+        "name": "(program) (native):0"
+      },
+      {
+        "pct": 0.2,
+        "name": "baseClone D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:7765"
+      },
+      {
+        "pct": 0.2,
+        "name": "handleTransportMessage D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:3218"
+      },
+      {
+        "pct": 0.2,
+        "name": "(anonymous) app.html:150"
+      },
+      {
+        "pct": 0.1,
+        "name": "socket.onmessage D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:1727"
+      },
+      {
+        "pct": 0.1,
+        "name": "(garbage collector) (native):0"
+      },
+      {
+        "pct": 0.1,
+        "name": "getServerById D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:12014"
+      },
+      {
+        "pct": 0.1,
+        "name": "ws.onmessage app.html:80"
+      },
+      {
+        "pct": 0,
+        "name": "hideMethodSystemFlags D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:11845"
+      },
+      {
+        "pct": 0,
+        "name": "handleEventData D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:13135"
+      },
+      {
+        "pct": 0,
+        "name": "onData D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:24807"
+      },
+      {
+        "pct": 0,
+        "name": "getExtendedStreamEvent D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:25164"
+      },
+      {
+        "pct": 0,
+        "name": "execute D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:889"
+      },
+      {
+        "pct": 0,
+        "name": "send (native):0"
+      },
+      {
+        "pct": 0,
+        "name": "updateWindow D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:24900"
+      },
+      {
+        "pct": 0,
+        "name": "(anonymous) D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:12062"
+      },
+      {
+        "pct": 0,
+        "name": "handleTitleChanged D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:22947"
+      },
+      {
+        "pct": 0,
+        "name": "withSpan D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:4915"
+      },
+      {
+        "pct": 0,
+        "name": "(anonymous) app.html:175"
+      },
+      {
+        "pct": 0,
+        "name": "beginPath (native):0"
+      },
+      {
+        "pct": 0,
+        "name": "cloneDeep D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:8320"
+      },
+      {
+        "pct": 0,
+        "name": "lineTo (native):0"
+      },
+      {
+        "pct": 0,
+        "name": "(anonymous) D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:13170"
+      },
+      {
+        "pct": 0,
+        "name": "(anonymous) D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js:22950"
+      },
+      {
+        "pct": 0,
+        "name": "requestAnimationFrame (native):0"
+      }
+    ],
+    "files": [
+      {
+        "pct": 4.6,
+        "name": "(native)"
+      },
+      {
+        "pct": 0.7,
+        "name": "D:\\code\\desktop\\assets\\preloads\\desktop-6.24.0.js"
+      },
+      {
+        "pct": 0.2,
+        "name": "app.html"
+      }
+    ]
+  }
+}
