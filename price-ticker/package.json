@@ -1,0 +1,21 @@
+{
+    "name": "price-ticker-spike",
+    "version": "1.0.0",
+    "private": true,
+    "description": "io.Connect Desktop price-ticker performance spike (Windows). Runs against an installed io.Connect Desktop: set IOCD_EXE.",
+    "scripts": {
+        "check:env": "node -e \"const f=require('fs'),e=process.env.IOCD_EXE;if(!e||!f.existsSync(e)){console.error('Set IOCD_EXE to the installed \\\"io.Connect Desktop.exe\\\" (or pass --attach to bench.js)');process.exit(1)}\"",
+        "server": "node server.js",
+        "bench": "npm run check:env && node bench.js",
+        "bench:baseline": "npm run check:env && node bench.js --label baseline",
+        "bench:profile": "npm run check:env && node bench.js --profile",
+        "bench:compare": "npm run check:env && node bench.js --compare results/baseline.json",
+        "bench:open": "npm run check:env && node bench.js --label manual --runs 1 --keep-open",
+        "bench:attach": "node bench.js --attach",
+        "diag": "node diag.js",
+        "viz": "node viz-export.js"
+    },
+    "dependencies": {
+        "ws": "^8.17.0"
+    }
+}

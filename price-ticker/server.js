@@ -20,7 +20,7 @@
 
 const http = require("http");
 const path = require("path");
-const { WebSocketServer } = require(require.resolve("ws", { paths: [path.resolve(__dirname, "../..")] }));
+const { WebSocketServer } = require("ws");
 
 const args = parseArgs(process.argv.slice(2));
 const PORT = Number(args.port ?? 8787);

@@ -13,8 +13,7 @@
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
-const REPO = path.resolve(__dirname, "../..");
-const WebSocket = require(require.resolve("ws", { paths: [REPO] }));
+const WebSocket = require("ws");
 
 const args = {};
 process.argv.slice(2).forEach((a, i, all) => { if (a.startsWith("--")) args[a.slice(2)] = all[i + 1] && !all[i + 1].startsWith("--") ? all[i + 1] : true; });

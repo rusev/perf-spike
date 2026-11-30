@@ -36,8 +36,10 @@ const os = require("os");
 const path = require("path");
 const http = require("http");
 
-const REPO = path.resolve(__dirname, "../..");
-const WebSocket = require(require.resolve("ws", { paths: [REPO] }));
+// The installed io.Connect Desktop to measure: IOCD_EXE = full path of "io.Connect Desktop.exe" (not needed with --attach).
+// IOCD_CONFIG (optional) = the installed system.json, used as the base of the isolated profile.
+const IOCD_EXE = process.env.IOCD_EXE;
+const WebSocket = require("ws");
 
 const args = parseArgs(process.argv.slice(2));
 const opt = {
@@ -104,7 +106,7 @@ async function main() {
     };
     const out = path.join(RESULTS, `${opt.label}.json`);
     fs.writeFileSync(out, JSON.stringify(result, null, 2));
-    console.log(`\n[bench] wrote ${path.relative(REPO, out)}`);
+    console.log(`\n[bench] wrote ${path.relative(__dirname, out)}`);
     appendHistory(result);
     printSummary(result, opt.compare ? JSON.parse(fs.readFileSync(opt.compare, "utf8")) : undefined);
 }
@@ -185,13 +187,13 @@ async function oneRun(i, keepOpen) {
         }
         printRun(metrics);
         if (profileFile) {
-            console.log(`[bench] main profile: ${path.relative(REPO, profileFile)}`);
+            console.log(`[bench] main profile: ${path.relative(__dirname, profileFile)}`);
             printProfileTop(profileTop, 15);
         }
         const processes = processTable({ mainStats, os0, os1, electronPid });
         console.log("[bench] top processes by CPU:");
         console.table(processes.slice(0, 12).map((p) => ({ pid: p.pid, category: p.category, kind: p.kind, cpu: p.cpu, privMB: p.privMB, wsMB: p.memMB, url: p.url.slice(0, 70) })));
-        return { run: i, metrics, perApp: appStats.perApp, processes, profile: profileFile && path.relative(REPO, profileFile), profileTop };
+        return { run: i, metrics, perApp: appStats.perApp, processes, profile: profileFile && path.relative(__dirname, profileFile), profileTop };
     } finally {
         if (!keepOpen && !opt.attach) {
             await postJson("/control", { cmd: "stop" }).catch(() => undefined);
@@ -210,7 +212,9 @@ function isolatedArgs() {
     const apps = path.join(root, "apps");
     fs.mkdirSync(apps, { recursive: true });
     for (const f of fs.readdirSync(apps)) fs.unlinkSync(path.join(apps, f));
-    fs.copyFileSync(path.join(REPO, "config", "apps", "spike-price-ticker.json"), path.join(apps, "spike-price-ticker.json"));
+    const definition = fs.readFileSync(path.join(__dirname, "config", "spike-price-ticker.json"), "utf8")
+        .replace(/\{\{SPIKE_DIR\}\}/g, __dirname.replace(/\\/g, "/"));
+    fs.writeFileSync(path.join(apps, "spike-price-ticker.json"), definition);
     const override = {
         appStores: [{ type: "path", details: { path: apps } }],
         folders: { userData: path.join(root, "userdata") },
@@ -219,18 +223,22 @@ function isolatedArgs() {
     };
     const overrideFile = path.join(root, "system.override.json");
     fs.writeFileSync(overrideFile, JSON.stringify(override, null, 2));
-    return [`--config=${path.join(REPO, "config", "system.json")}`, "--configOverrides", `--config0=${overrideFile}`];
+    const base = process.env.IOCD_CONFIG ? [`--config=${process.env.IOCD_CONFIG}`] : [];
+    return [...base, "--configOverrides", `--config0=${overrideFile}`];
 }
 
 function startIocd(i) {
-    const electron = require(require.resolve("electron", { paths: [REPO] }));
+    if (!IOCD_EXE || !fs.existsSync(IOCD_EXE)) {
+        console.error(`[bench] IOCD_EXE must be the full path of the installed "io.Connect Desktop.exe" (got ${IOCD_EXE || "nothing"}). Or start io.CD yourself with --inspect=${opt.inspectPort} and pass --attach.`);
+        process.exit(1);
+    }
     const env = { ...process.env };
     delete env.ELECTRON_RUN_AS_NODE;
     const log = fs.openSync(path.join(RESULTS, `${opt.label}-run${i}-iocd.log`), "w");
     const extra = opt.devProfile ? [] : isolatedArgs();
     console.log(`[bench] starting io.CD (inspector :${opt.inspectPort}, ${opt.devProfile ? "dev profile" : "isolated profile"})`);
     const rdp = opt.rdpPort ? [`--remote-debugging-port=${opt.rdpPort}`] : [];
-    const proc = spawn(electron, [`--inspect=${opt.inspectPort}`, ...rdp, "./app/main.js", ...extra], { cwd: REPO, env, stdio: ["ignore", log, log], windowsHide: false });
+    const proc = spawn(IOCD_EXE, [`--inspect=${opt.inspectPort}`, ...rdp, ...extra], { env, stdio: ["ignore", log, log], windowsHide: false });
     proc.on("exit", (code) => console.log(`[bench] io.CD exited (${code})`));
     return proc;
 }
@@ -239,8 +247,7 @@ async function quitIocd(cdp, proc) {
     console.log("[bench] quitting io.CD");
     try {
         // io.CD ignores a bare app.quit(); use its own shutdown flow, without saving the layout or asking
-        const shutdown = JSON.stringify(path.join(REPO, "app", "gd", "shutdown.js").replace(/\\/g, "/"));
-        await Promise.race([evalMain(cdp, `(process.mainModule.require(${shutdown}).performShutdown({ autoSave: false, showDialog: false, reason: "price-ticker bench" }).catch(() => undefined), true)`), sleep(5000)]);
+        await Promise.race([evalMain(cdp, `(appMod("gd/shutdown.js").performShutdown({ autoSave: false, showDialog: false, reason: "price-ticker bench" }).catch(() => undefined), true)`), sleep(5000)]);
     } catch { /* inspector goes away during quit */ }
     cdp.close();
     if (!proc) {
@@ -264,9 +271,17 @@ async function quitIocd(cdp, proc) {
 
 // ---------------------------------------------------------------- main-process monitor (evaluated in io.CD main)
 
-// process.mainModule is Electron's bootstrap module, so app modules are required by absolute path; the module cache
-// is keyed by the resolved file name, so this is the same GDContext instance io.CD uses.
-const PRELUDE = `const ctx = () => process.mainModule.require(${JSON.stringify(path.join(REPO, "app", "gd", "context.js").replace(/\\/g, "/"))}).default;`;
+// process.mainModule is Electron's bootstrap module, and an installed app has an unknown (asar) root, so app modules
+// are found through the module cache: the already loaded gd/context.js gives the app directory, and the other modules
+// are required by absolute path from it. The cache is keyed by the resolved file name, so this is the same GDContext
+// instance io.CD uses.
+const APP_MOD = `const appMod = (rel) => {
+    const key = Object.keys(process.mainModule.constructor._cache).find((k) => /[\\\\/]gd[\\\\/]context\\.js$/.test(k));
+    if (!key) throw new Error("io.CD app modules are not loaded yet");
+    return process.mainModule.require(key.replace(/gd[\\\\/]context\\.js$/, rel));
+};
+`;
+const PRELUDE = `${APP_MOD}const ctx = () => appMod("gd/context.js").default;`;
 
 const MONITOR_START = `(() => {
     const r = process.mainModule.require;
@@ -579,7 +594,7 @@ function appendHistory(result) {
     rows.push(row);
     const cell = (v) => (v === undefined || v === null ? "" : String(v).replace(/[,\r\n]/g, " "));
     fs.writeFileSync(file, [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\n") + "\n");
-    console.log(`[bench] history: ${path.relative(REPO, file)} (${rows.length} row(s))`);
+    console.log(`[bench] history: ${path.relative(__dirname, file)} (${rows.length} row(s))`);
 }
 
 // ---------------------------------------------------------------- reporting
@@ -948,10 +963,11 @@ async function waitFor(what, fn, timeoutMs) {
     throw new Error(`timed out waiting for ${what}${last ? `: ${last.message}` : ""}`);
 }
 
+// Stands in for the git head of a source run: the installed build's version (history.csv keeps the column name).
 function gitInfo() {
-    return new Promise((resolve) => execFile("git", ["log", "-1", "--format=%h %s"], { cwd: REPO }, (e, out) => {
-        execFile("git", ["status", "--porcelain", "--", "app"], { cwd: REPO }, (e2, st) => resolve({ head: (out || "").trim(), appDirty: !!(st || "").trim() }));
-    }));
+    if (!IOCD_EXE) return Promise.resolve({ head: "attached", appDirty: false });
+    const ps = `(Get-Item -LiteralPath '${IOCD_EXE.replace(/'/g, "''")}').VersionInfo.ProductVersion`;
+    return new Promise((resolve) => execFile("powershell.exe", ["-NoProfile", "-Command", ps], (e, out) => resolve({ head: (out || "").trim() || "unknown", appDirty: false })));
 }
 
 function sleep(ms) {

@@ -1,0 +1,58 @@
+[
+    {
+        "title": "Price Ticker",
+        "type": "window",
+        "name": "spike-price-ticker",
+        "allowMultiple": true,
+        "details": {
+            "url": "file:///{{SPIKE_DIR}}/app.html",
+            "mode": "tab",
+            "width": 400,
+            "height": 220
+        },
+        "ignoreSaveOnClose": true,
+        "customProperties": {
+            "folder": "Spikes",
+            "includeInCanvas": false,
+            "includeInWorkspaces": false
+        }
+    },
+    {
+        "title": "Price Ticker Launcher",
+        "type": "window",
+        "name": "spike-price-ticker-launcher",
+        "service": true,
+        "allowMultiple": false,
+        "details": {
+            "url": "file:///{{SPIKE_DIR}}/launcher.html",
+            "hidden": true,
+            "mode": "frameless",
+            "width": 400,
+            "height": 300
+        },
+        "ignoreSaveOnClose": true,
+        "customProperties": {
+            "folder": "Spikes",
+            "includeInCanvas": false,
+            "includeInWorkspaces": false
+        }
+    },
+    {
+        "title": "Price Ticker Launcher (visible)",
+        "type": "window",
+        "name": "spike-price-ticker-launcher-ui",
+        "allowMultiple": false,
+        "details": {
+            "url": "file:///{{SPIKE_DIR}}/launcher.html",
+            "mode": "flat",
+            "width": 500,
+            "height": 300
+        },
+        "ignoreSaveOnClose": true,
+        "customProperties": {
+            "folder": "Spikes",
+            "includeInCanvas": false,
+            "includeInWorkspaces": false
+        }
+    }
+]
